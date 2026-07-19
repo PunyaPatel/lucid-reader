@@ -63,7 +63,7 @@ export default function Magnet({
   }, [padding, disabled, magnetStrength]);
 
   return (
-    <div ref={magnetRef} className={wrapperClassName} style={{ position: "relative", display: "inline-block" }} {...props}>
+    <div ref={magnetRef} className={wrapperClassName} style={{ position: "relative", display: "block", width: "100%", height: "100%" }} {...props}>
       <motion.div
         animate={{ x: position.x, y: position.y }}
         transition={{
@@ -73,6 +73,7 @@ export default function Magnet({
           mass: 0.1
         }}
         className={innerClassName}
+        style={{ width: "100%", height: "100%" }}
       >
         {children}
       </motion.div>

@@ -5,6 +5,7 @@
 
 'use client';
 
+import { useState } from 'react';
 import { motion, AnimatePresence, useDragControls } from 'motion/react';
 import type { ToolType } from '@/types';
 import { TOOLS } from '@/lib/constants';
@@ -55,11 +56,20 @@ export default function GlassToolbar({
   onEraserSizeChange,
 }: GlassToolbarProps) {
   const dragControls = useDragControls();
+  const [isMobileCollapsed, setIsMobileCollapsed] = useState(false);
 
   return (
     <AnimatePresence>
       {isVisible && (
-        <div className={styles.toolbarWrapper}>
+        <div className={`${styles.toolbarWrapper} ${isMobileCollapsed ? styles.collapsed : ''}`}>
+          <button 
+            className={styles.collapseBtn}
+            onClick={() => setIsMobileCollapsed(!isMobileCollapsed)}
+            aria-label={isMobileCollapsed ? "Expand toolbar" : "Collapse toolbar"}
+          >
+            {isMobileCollapsed ? '▲' : '▼'}
+          </button>
+
           <motion.div
             className={styles.toolbar}
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
