@@ -56,43 +56,52 @@ export default function GlassToolbar({
   onEraserSizeChange,
 }: GlassToolbarProps) {
   const dragControls = useDragControls();
-  const [isMobileCollapsed, setIsMobileCollapsed] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
 
   return (
     <AnimatePresence>
       {isVisible && (
-        <div className={`${styles.toolbarWrapper} ${isMobileCollapsed ? styles.collapsed : ''}`}>
-          <button 
-            className={styles.collapseBtn}
-            onClick={() => setIsMobileCollapsed(!isMobileCollapsed)}
-            aria-label={isMobileCollapsed ? "Expand toolbar" : "Collapse toolbar"}
-          >
-            {isMobileCollapsed ? '▲' : '▼'}
-          </button>
-
+        <div className={`${styles.toolbarWrapper} ${isCollapsed ? styles.collapsed : ''}`}>
           <motion.div
+            layout
             className={styles.toolbar}
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: 'spring', stiffness: 400, damping: 28 }}
             onMouseEnter={onWake}
-            drag
+            drag={!isCollapsed} // Disable drag when collapsed
             dragControls={dragControls}
             dragListener={false}
             dragMomentum={false}
             onPointerDown={(e) => e.stopPropagation()}
             id="glass-toolbar"
+            style={isCollapsed ? { x: 0, y: 0 } : undefined} // Reset position
           >
-            {/* ── Drag Handle ─────────────────────────────── */}
-            <div 
-              className={styles.dragHandle} 
-              title="Drag toolbar"
-              onPointerDown={(e) => dragControls.start(e)}
-              style={{ touchAction: 'none' }}
-            >
-              ⋮⋮
-            </div>
+            {isCollapsed ? (
+              <motion.button
+                key="expandBtn"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                className={styles.toolBtn}
+                onClick={() => setIsCollapsed(false)}
+                title="Expand toolbar"
+                aria-label="Expand toolbar"
+              >
+                <span className={styles.toolIcon}>↖️</span>
+              </motion.button>
+            ) : (
+              <>
+                {/* ── Drag Handle ─────────────────────────────── */}
+                <div 
+                  className={styles.dragHandle} 
+                  title="Drag toolbar"
+                  onPointerDown={(e) => dragControls.start(e)}
+                  style={{ touchAction: 'none' }}
+                >
+                  ⋮⋮
+                </div>
 
           {/* ── Tool Buttons ──────────────────────────── */}
           <div className={styles.group}>
@@ -256,7 +265,22 @@ export default function GlassToolbar({
               <span className={styles.toolIcon}>›</span>
             </motion.button>
           </div>
-          </motion.div>
+
+          {/* ── Retract Button ────────────────────────────── */}
+          <div className={styles.divider} />
+          <motion.button
+            className={styles.toolBtn}
+            onClick={() => setIsCollapsed(true)}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.92 }}
+            title="Retract toolbar"
+            aria-label="Retract toolbar"
+          >
+            <span className={styles.toolIcon}>↘️</span>
+          </motion.button>
+        </>
+      )}
+    </motion.div>
         </div>
       )}
     </AnimatePresence>
