@@ -1,0 +1,35 @@
+/* ============================================================
+   ColorPalette — Swatch grid styles
+   ============================================================ */
+
+.palette {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.swatch {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.swatch:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.swatch.active {
+  border-color: transparent;
+}
+
+.ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--color-text-primary);
+  pointer-events: none;
+}

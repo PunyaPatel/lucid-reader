@@ -1,0 +1,186 @@
+/* ============================================================
+   Floating Toolbar
+   Warm, opaque, pill-shaped toolbar with mobile responsiveness
+   ============================================================ */
+
+.toolbarWrapper {
+  position: fixed;
+  bottom: var(--space-8);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-toolbar);
+  width: max-content;
+  max-width: 95vw;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  height: var(--toolbar-height);
+  
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-surface-border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-xl);
+}
+
+/* ── Drag Handle ───────────────────────────────────────── */
+
+.dragHandle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-tertiary);
+  cursor: grab;
+  padding: 0 var(--space-1);
+  font-size: 1.2rem;
+  line-height: 1;
+  user-select: none;
+}
+.dragHandle:active {
+  cursor: grabbing;
+}
+
+/* ── Groups & Dividers ─────────────────────────────────── */
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.divider {
+  width: 1px;
+  height: 24px;
+  background: var(--color-surface-border);
+  flex-shrink: 0;
+}
+
+/* ── Tool Button ───────────────────────────────────────── */
+
+.toolBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+  color: var(--color-text-secondary);
+}
+
+.toolBtn:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+.toolBtn.active {
+  background: var(--color-accent-muted);
+  color: var(--color-accent);
+}
+
+.toolBtn:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.toolIcon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+/* ── Page Indicator ────────────────────────────────────── */
+
+.pageIndicator {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  min-width: 60px;
+  text-align: center;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.speedLabel {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  min-width: 40px;
+  text-align: right;
+  margin-right: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.speedSlider {
+  -webkit-appearance: none;
+  width: 80px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-surface-border);
+  outline: none;
+  margin-right: 12px;
+}
+
+.speedSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-surface-border);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.1s, border-color 0.1s;
+}
+
+.speedSlider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  border-color: var(--color-accent);
+}
+
+/* ── Responsive Mobile Layout ──────────────────────────── */
+
+@media (max-width: 768px) {
+  .toolbarWrapper {
+    bottom: max(var(--space-4), var(--safe-bottom, 16px));
+    width: calc(100vw - var(--space-8));
+  }
+  
+  .toolbar {
+    flex-wrap: wrap;
+    height: auto;
+    border-radius: var(--radius-lg);
+    padding: var(--space-3);
+    justify-content: center;
+    gap: var(--space-4);
+  }
+  
+  .dragHandle {
+    display: none; /* Disable drag handle on mobile */
+  }
+  
+  .divider {
+    display: none; /* Remove dividers on mobile to save space */
+  }
+  
+  .group {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+  }
+  
+  .toolBtn {
+    width: 44px; /* Touch target size */
+    height: 44px;
+  }
+  
+  .speedSlider {
+    width: 120px;
+  }
+}

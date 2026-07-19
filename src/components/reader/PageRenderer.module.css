@@ -1,0 +1,10 @@
+/* ============================================================
+   PageRenderer — Single book page
+   ============================================================ */
+
+.page {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-bg-canvas);
+  box-shadow: var(--shadow-page);
+}

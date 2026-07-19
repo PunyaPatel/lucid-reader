@@ -1,0 +1,286 @@
+/* ============================================================
+   Library Page — Landing & book grid
+   Warm editorial styling
+   ============================================================ */
+
+.library {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mainContent {
+  flex: 1;
+  padding: var(--space-8) var(--space-6);
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ── Header ────────────────────────────────────────────── */
+
+.header {
+  text-align: center;
+  padding: var(--space-12) 0 var(--space-10);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  line-height: 1.1;
+}
+
+.logoAccent {
+  color: var(--color-accent);
+  font-style: italic;
+  font-family: var(--font-display);
+}
+
+.tagline {
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--color-text-tertiary);
+  letter-spacing: 0.02em;
+}
+
+/* ── Upload Section ────────────────────────────────────── */
+
+.uploadSection {
+  margin-bottom: var(--space-12);
+  display: flex;
+  justify-content: center;
+}
+
+/* ── Section Title ─────────────────────────────────────── */
+
+.sectionTitle {
+  font-size: 1.5rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-surface-border);
+  padding-bottom: var(--space-3);
+}
+
+/* ── Book Grid ─────────────────────────────────────────── */
+
+.gridSection {
+  padding-bottom: var(--space-16);
+}
+
+.bookGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-6);
+}
+
+/* ── Book Card ─────────────────────────────────────────── */
+
+.bookCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  height: 100%;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-surface-border);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    box-shadow var(--transition-base),
+    transform var(--transition-base);
+}
+
+.bookCard:hover {
+  border-color: var(--color-accent-muted);
+  background: var(--color-surface-hover);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+}
+
+/* Book Preview Area */
+.bookPreview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-10) var(--space-4);
+  background: linear-gradient(
+    135deg,
+    rgba(201, 123, 58, 0.08) 0%,
+    rgba(201, 123, 58, 0.02) 100%
+  );
+  border-bottom: 1px solid var(--color-surface-border);
+}
+
+.bookIcon {
+  font-size: 3.5rem;
+  opacity: 0.8;
+  filter: drop-shadow(0 4px 8px rgba(201, 123, 58, 0.15));
+}
+
+.pageCount {
+  position: absolute;
+  bottom: var(--space-3);
+  right: var(--space-4);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-surface-border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Book Info */
+.bookInfo {
+  padding: var(--space-5) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+}
+
+.bookTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bookMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.8rem;
+  color: var(--color-text-tertiary);
+  margin-top: auto;
+}
+
+/* Delete Button */
+.deleteBtn {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: var(--color-text-tertiary);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-surface-border);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all var(--transition-fast);
+  z-index: 2;
+}
+
+.bookCard:hover .deleteBtn {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.deleteBtn:hover {
+  color: var(--color-danger);
+  border-color: rgba(192, 57, 43, 0.3);
+  background: #fffafa;
+}
+
+/* ── Empty State ───────────────────────────────────────── */
+
+.emptyState {
+  text-align: center;
+  padding: var(--space-16) 0;
+}
+
+.emptyText {
+  font-size: 1.25rem;
+  font-family: var(--font-display);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-2);
+}
+
+.emptySubtext {
+  font-size: 0.95rem;
+  color: var(--color-text-tertiary);
+}
+
+/* ── Footer ────────────────────────────────────────────── */
+
+.footer {
+  text-align: center;
+  padding: var(--space-8);
+  border-top: 1px solid var(--color-surface-border);
+  font-size: 0.85rem;
+  color: var(--color-text-tertiary);
+  background: var(--color-bg-secondary);
+}
+
+/* ── Responsive ────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .logo {
+    font-size: 3rem;
+  }
+  
+  .bookGrid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .mainContent {
+    padding: var(--space-4) var(--space-4);
+  }
+
+  .header {
+    padding: var(--space-8) 0 var(--space-6);
+  }
+
+  .logo {
+    font-size: 2.5rem;
+  }
+
+  .bookGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  
+  .bookCard:hover {
+    transform: none; /* Disable hover lift on mobile */
+  }
+  
+  .deleteBtn {
+    opacity: 1; /* Always visible on mobile */
+    transform: scale(1);
+    background: rgba(255, 255, 255, 0.9);
+  }
+  
+  .bookPreview {
+    padding: var(--space-8) var(--space-4);
+  }
+}
