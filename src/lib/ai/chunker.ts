@@ -7,8 +7,8 @@ import { RecursiveCharacterTextSplitter } from '@langchain/textsplitters';
 import type { TextChunk, PageText } from '@/types/ai';
 
 // ── Configuration ────────────────────────────────────────────
-const CHUNK_SIZE = 500;    // Characters per chunk
-const CHUNK_OVERLAP = 100; // Overlap between consecutive chunks (20%)
+const CHUNK_SIZE = 5000;    // Characters per chunk (maximizes Gemini's 2048 token limit)
+const CHUNK_OVERLAP = 500; // Overlap between consecutive chunks (10%)
 
 const splitter = new RecursiveCharacterTextSplitter({
   chunkSize: CHUNK_SIZE,

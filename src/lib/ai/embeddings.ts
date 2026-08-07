@@ -50,9 +50,14 @@ export async function embedTexts(texts: string[]): Promise<number[][]> {
 
   const allEmbeddings: number[][] = [];
 
+  // ── IMPORTANT: Free Tier Safeguard ───────────────────────
+  // Gemini free tier strictly limits embedding to 100 requests per minute.
+  // We limit to 100 chunks max to ensure the serverless function never crashes.
+  const safeTexts = texts.slice(0, 100);
+
   // Process in batches to respect API limits
-  for (let i = 0; i < texts.length; i += BATCH_SIZE) {
-    const batch = texts.slice(i, i + BATCH_SIZE);
+  for (let i = 0; i < safeTexts.length; i += BATCH_SIZE) {
+    const batch = safeTexts.slice(i, i + BATCH_SIZE);
 
     const batchResponse = await model.batchEmbedContents({
       requests: batch.map((text) => ({
