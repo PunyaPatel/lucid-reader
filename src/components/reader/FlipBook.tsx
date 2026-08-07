@@ -15,7 +15,7 @@ import { DEFAULT_LINE_WIDTHS } from '@/lib/constants';
 import styles from './FlipBook.module.css';
 
 // Configure PDF.js worker
-pdfjs.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.mjs`;
+pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
 // Dynamic import of HTMLFlipBook to avoid SSR issues
 const HTMLFlipBook = dynamic(

@@ -1,6 +1,6 @@
 // ============================================================
 // Lucid — Reader Shell
-// Orchestrator: brings together FlipBook, Toolbar, Sidebar
+// Orchestrator: brings together FlipBook, Toolbar, Sidebar, AI
 // ============================================================
 
 'use client';
@@ -19,11 +19,18 @@ import { saveAnnotations, getAnnotations } from '@/lib/db';
 import { useReadAlong } from '@/hooks/useReadAlong';
 import { serializeStrokes } from '@/lib/annotations';
 import type { Book, ToolType } from '@/types';
+import type { IngestionStatus } from '@/types/ai';
 import styles from './ReaderShell.module.css';
 
 // Dynamic import FlipBook to avoid SSR
 const FlipBook = dynamic(
   () => import('./FlipBook'),
+  { ssr: false }
+);
+
+// Dynamic import AiChatPanel to avoid SSR (uses browser-only APIs)
+const AiChatPanel = dynamic(
+  () => import('@/components/ai/AiChatPanel'),
   { ssr: false }
 );
 
@@ -39,6 +46,15 @@ export default function ReaderShell({ book }: ReaderShellProps) {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(book.pageCount || 0);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  // ── AI Ingestion State ─────────────────────────────────
+  const [ingestionStatus, setIngestionStatus] = useState<IngestionStatus>({
+    bookId: book.id,
+    status: 'idle',
+    totalChunks: 0,
+    processedChunks: 0,
+  });
+  const ingestionTriggered = useRef(false);
 
   // ── View Mode ──────────────────────────────────────────
   const [viewMode, setViewMode] = useState<'single' | 'double'>('double');
@@ -168,6 +184,64 @@ export default function ReaderShell({ book }: ReaderShellProps) {
       window.removeEventListener('touchend', handleTouchEnd);
     };
   }, []);
+
+  // ── AI: Trigger book ingestion on load ─────────────────
+  useEffect(() => {
+    if (ingestionTriggered.current || !book.fileBlob) return;
+    ingestionTriggered.current = true;
+
+    const ingestBook = async () => {
+      try {
+        setIngestionStatus((prev) => ({ ...prev, status: 'extracting' }));
+
+        const res = await fetch(`/api/ai/ingest?bookId=${encodeURIComponent(book.id)}`, {
+          method: 'POST',
+          body: book.fileBlob,
+          headers: {
+            'Content-Type': book.fileBlob.type || 'application/pdf',
+          },
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          setIngestionStatus({
+            bookId: book.id,
+            status: 'ready',
+            totalChunks: data.totalChunks,
+            processedChunks: data.totalChunks,
+          });
+        } else {
+          setIngestionStatus((prev) => ({
+            ...prev,
+            status: 'error',
+            error: data.error || 'Ingestion failed',
+          }));
+        }
+      } catch (err) {
+        console.error('[AI] Ingestion error:', err);
+        setIngestionStatus((prev) => ({
+          ...prev,
+          status: 'error',
+          error: 'Network error during ingestion',
+        }));
+      }
+    };
+
+    ingestBook();
+  }, [book.id, book.fileBlob, book.fileName]);
+
+  // ── AI: Navigate to page from citation click ───────────
+  const handleAiNavigateToPage = useCallback((page: number) => {
+    if (page >= 1 && page <= totalPages) {
+      setCurrentPage(page);
+      // Flip the book to the cited page
+      if (flipBookRef.current) {
+        // FlipBook expects page index adjustments handled internally
+        flipBookRef.current.flipToPage?.(page) ?? setCurrentPage(page);
+      }
+    }
+  }, [totalPages]);
 
   // ── Load annotations for current page ──────────────────
   useEffect(() => {
@@ -410,6 +484,14 @@ export default function ReaderShell({ book }: ReaderShellProps) {
         currentPage={currentPage}
         onPageSelect={handlePageChange}
         onClose={() => setSidebarOpen(false)}
+      />
+
+      {/* ── AI Chat Panel ────────────────────────────────── */}
+      <AiChatPanel
+        bookId={book.id}
+        bookTitle={book.title}
+        ingestionStatus={ingestionStatus}
+        onNavigateToPage={handleAiNavigateToPage}
       />
     </div>
   );

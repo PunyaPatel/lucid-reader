@@ -9,10 +9,16 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.37",
+    "@ai-sdk/react": "^4.0.59",
+    "@google/generative-ai": "^0.24.1",
+    "@langchain/textsplitters": "^1.0.1",
     "@react-spring/web": "^10.1.2",
+    "ai": "^7.0.56",
     "idb": "^8.0.3",
     "motion": "^12.42.2",
     "next": "16.2.10",
+    "pdf-parse": "^2.4.5",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-dropzone": "^17.0.0",
@@ -21,6 +27,7 @@
   },
   "devDependencies": {
     "@types/node": "^20",
+    "@types/pdf-parse": "^1.1.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

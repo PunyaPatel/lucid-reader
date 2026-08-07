@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  serverExternalPackages: ['pdf-parse', 'pdfjs-dist'],
   // Turbopack config (Next.js 16 default bundler)
   turbopack: {
     resolveAlias: {
